@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicLens: AI Infrastructure Reporting | Michael Amo-Arthur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain"></div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">M.A<span class="dot">.</span>A</a>
+      <ul class="nav-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#projects">Work</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <a href="mailto:michaelamoarthur@gmail.com" class="nav-cta">Hire Me</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html#home" onclick="closeMobile()">Home</a>
+      <a href="index.html#about" onclick="closeMobile()">About</a>
+      <a href="index.html#projects" onclick="closeMobile()">Work</a>
+      <a href="index.html#contact" onclick="closeMobile()">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="cs-hero">
+    <div class="cs-hero-bg"></div>
+    <div class="cs-hero-inner">
+      <a href="index.html#projects" class="cs-back">← Back to Work</a>
+      <div class="cs-eyebrow">In-Class Hackathon · Howard University · Fall 2026</div>
+      <h1 class="cs-title">Civic<em style="color:var(--warm)">Lens</em></h1>
+      <p class="cs-subtitle">See the problem. Understand the impact. Improve your community. An AI-assisted app for reporting and visualizing local infrastructure issues around Howard's campus.</p>
+      <div class="cs-meta-bar">
+        <div class="cs-meta-item">
+          <span class="cs-meta-label">My Role</span>
+          <span class="cs-meta-value">Product Owner &amp; Builder</span>
+        </div>
+        <div class="cs-meta-item">
+          <span class="cs-meta-label">Timeline</span>
+          <span class="cs-meta-value">Nov to Dec 2026</span>
+        </div>
+        <div class="cs-meta-item">
+          <span class="cs-meta-label">Stack</span>
+          <span class="cs-meta-value">Lovable · React · Postgres · Gemini 2.5 Flash · Leaflet</span>
+        </div>
+        <div class="cs-meta-item">
+          <span class="cs-meta-label">Status</span>
+          <span class="cs-meta-value red">Live MVP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="cs-body">
+
+    <div class="cs-section reveal">
+      <div class="cs-section-label">Overview</div>
+      <h2 class="cs-h2">The Problem: Reports Go In, Nothing Comes Out</h2>
+      <p class="cs-p">A broken streetlight on a walkway students use every night is a safety issue, but residents rarely know where to report it, and a single report doesn't show anyone the bigger pattern. Ten complaints about the same block look like ten separate problems.</p>
+      <p class="cs-p">CivicLens gives residents one place to report an issue with a description, an optional photo, and a pin on the map. Google Gemini reads each report and suggests a category, priority, short summary, recommended next step, and the likely impact on the community. A dashboard, map, and Insights page then make the patterns visible.</p>
+      <div class="cs-quote">
+        <p>AI output is advisory only. CivicLens doesn't send reports to any city agency, and the app says so up front.</p>
+        Product decision · honest scope for a hackathon MVP
+      </div>
+    </div>
+
+    <div class="cs-section reveal">
+      <div class="cs-section-label">How It Works</div>
+      <h2 class="cs-h2">The Core Flow</h2>
+      <div class="cs-modules">
+        <div class="cs-module">
+          <div class="cs-module-num">01</div>
+          <div>
+            <h4>Report an Issue</h4>
+            <p>Title, description, optional photo, and a map pin. Potholes, broken streetlights, flooding, illegal dumping, damaged sidewalks.</p>
+          </div>
+        </div>
+        <div class="cs-module">
+          <div class="cs-module-num">02</div>
+          <div>
+            <h4>Analyze with Gemini</h4>
+            <p>Gemini reads the text and photo and returns structured JSON (category, priority, summary, next step, impact) that the app validates before showing it. If AI is unavailable, the report still saves.</p>
+          </div>
+        </div>
+        <div class="cs-module">
+          <div class="cs-module-num">03</div>
+          <div>
+            <h4>Explore the Dashboard &amp; Map</h4>
+            <p>Metrics, charts, and an interactive map of every published report, filterable by status, priority, and category.</p>
+          </div>
+        </div>
+        <div class="cs-module">
+          <div class="cs-module-num">04</div>
+          <div>
+            <h4>Generate Community Insights</h4>
+            <p>Gemini looks across all reports to surface patterns, such as clusters of the same issue in one area.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section reveal">
+      <div class="cs-section-label">Beyond the Demo</div>
+      <h2 class="cs-h2">Making a Public AI App Safe to Leave Running</h2>
+      <p class="cs-p">A demo that anyone can post to is also a demo anyone can abuse. Once the core flow worked, I treated trust and safety as product requirements.</p>
+      <div class="cs-grid-2">
+        <div class="cs-card">
+          <h4>Moderation Before Publishing</h4>
+          <p>New reports wait for review. Gemini flags possible personal info, harassment, or spam, and those flags are visible only to admins. Three community flags pull a report back for review.</p>
+        </div>
+        <div class="cs-card">
+          <h4>AI Fields Can't Be Forged</h4>
+          <p>Reports are saved only through a server function that reruns Gemini itself and rejects any AI fields sent from the browser.</p>
+        </div>
+        <div class="cs-card">
+          <h4>Photo Privacy</h4>
+          <p>Photos are re-encoded in the browser and stripped of EXIF and GPS data on the server, then stored privately and shown with short-lived links.</p>
+        </div>
+        <div class="cs-card">
+          <h4>Cost &amp; Abuse Controls</h4>
+          <p>Rate limits keyed to hashed IPs (never raw ones), a daily cap on Gemini calls, cached insights, and a model fallback list for when Google's models are overloaded.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section reveal">
+      <div class="cs-section-label">What I Learned</div>
+      <h2 class="cs-h2">Skills Strengthened</h2>
+      <div class="cs-grid-3">
+        <div class="cs-card">
+          <h4>Shipping Under a Deadline</h4>
+          <p>Scoping an MVP to one clear flow that could be demoed end to end in five minutes.</p>
+        </div>
+        <div class="cs-card">
+          <h4>Structured LLM Output</h4>
+          <p>Getting dependable, schema-checked results from Gemini and planning for when the model fails.</p>
+        </div>
+        <div class="cs-card">
+          <h4>Trust &amp; Safety Thinking</h4>
+          <p>Asking how a public feature could be misused, then building the guardrails before anyone tries.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section reveal">
+      <div class="cs-cta-bar">
+        <a href="https://civiclens-howard.lovable.app" target="_blank" rel="noopener" class="btn-primary">
+          <i class="fas fa-external-link-alt"></i>&nbsp; Try CivicLens
+        </a>
+        <a href="index.html#projects" class="btn-ghost">← Back to All Projects</a>
+        <a href="index.html#contact" class="btn-ghost">Work With Me →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-logo">M.A.A</span>
+      <span class="footer-copy">© 2026 Michael Amo-Arthur</span>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/michael-amo-arthur-888598287/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a>
+        <a href="https://github.com/michaelamoarthur29" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
+        <a href="mailto:michaelamoarthur@gmail.com"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

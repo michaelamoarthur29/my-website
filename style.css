@@ -470,3 +470,25 @@ footer { background: var(--black); border-top: 1px solid var(--border); padding:
 .tree-item.l1  { padding-left: 1rem; }
 .tree-file    { color: var(--text); }
 .tree-comment { color: #4a4245; font-size: .75rem; }
+
+/* ── Fall 2026 additions ── */
+.bison-fallback { background: linear-gradient(135deg, #140a0a 0%, #2a0f14 60%, #0a0f24 100%); }
+.bison-fallback .fallback-logo { color: #fff; }
+.bison-fallback .fallback-sub  { color: rgba(232,0,58,0.75); }
+
+.civic-fallback { background: linear-gradient(135deg, #061a1c 0%, #0b2e33 60%, #061a1c 100%); }
+.civic-fallback .fallback-logo { color: #3fd2c7; }
+.civic-fallback .fallback-sub  { color: rgba(63,210,199,0.65); }
+
+.offerline-fallback { background: linear-gradient(135deg, #0d1614 0%, #13302b 60%, #0d1614 100%); }
+.offerline-fallback .fallback-logo { color: #e9e4d8; font-family: var(--serif); font-style: italic; letter-spacing: 0; }
+.offerline-fallback .fallback-sub  { color: rgba(233,228,216,0.6); }
+
+.cs-table-wrap { overflow-x: auto; margin: 2rem 0; border: 1px solid var(--border); }
+.cs-table { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 640px; }
+.cs-table th, .cs-table td { padding: .8rem 1rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+.cs-table th { font-family: var(--mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); background: var(--surface); font-weight: 400; }
+.cs-table td { color: var(--muted); line-height: 1.6; }
+.cs-table td:first-child { font-family: var(--mono); color: var(--red); white-space: nowrap; }
+.cs-table td strong { color: var(--text); font-weight: 500; }
+.cs-note { font-family: var(--mono); font-size: .72rem; color: var(--muted); letter-spacing: .04em; margin-top: -1rem; }

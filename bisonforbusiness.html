@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bison for Business: Senior Project | Michael Amo-Arthur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain"></div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">M.A<span class="dot">.</span>A</a>
+      <ul class="nav-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#projects">Work</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <a href="mailto:michaelamoarthur@gmail.com" class="nav-cta">Hire Me</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html#home" onclick="closeMobile()">Home</a>
+      <a href="index.html#about" onclick="closeMobile()">About</a>
+      <a href="index.html#projects" onclick="closeMobile()">Work</a>
+      <a href="index.html#contact" onclick="closeMobile()">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="cs-hero">
+    <div class="cs-hero-bg"></div>
+    <div class="cs-hero-inner">
+      <a href="index.html#projects" class="cs-back">← Back to Work</a>
+      <div class="cs-eyebrow">Senior Project I · Howard University · Fall 2026</div>
+      <h1 class="cs-title">Bison for<br><em style="color:var(--warm)">Business</em></h1>
+      <p class="cs-subtitle">A web and mobile platform that helps people find and support local minority-owned businesses in DC, and helps owners prove their listings are real.</p>
+      <div class="cs-meta-bar">
+        <div class="cs-meta-item">
+          <span class="cs-meta-label">My Role</span>
+          <span class="cs-meta-value">Requirements Lead &amp; Prototype Builder</span>
+        </div>
+        <div class="cs-meta-item">
+          <span class="cs-meta-label">Team</span>
+          <span class="cs-meta-value">5 Howard CS students</span>
+        </div>
+        <div class="cs-meta-item">
+          <span class="cs-meta-label">Stack</span>
+          <span class="cs-meta-value">Lovable · Google Docs</span>
+        </div>
+        <div class="cs-meta-item">
+          <span class="cs-meta-label">Deliverables</span>
+          <span class="cs-meta-value red">Requirements · RTM · Spec · Prototype</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="cs-body">
+
+    <div class="cs-section reveal">
+      <div class="cs-section-label">Overview</div>
+      <h2 class="cs-h2">The Problem: Support Is Hard to Find and Easy to Fake</h2>
+      <p class="cs-p">Plenty of people want to spend their money at Black-owned and other minority-owned businesses, but finding them is harder than it should be. General review apps don't show who owns a business, directory lists go stale, and anyone can slap an ownership label on a listing. That hurts twice: shoppers can't trust what they see, and real owners lose customers to listings that aren't what they claim to be.</p>
+      <p class="cs-p">Our team, Bison for Business, set out to build a discovery platform with trust built in. Shoppers search by location, keyword, or even a photo. Owners claim and verify their pages and see how they're doing. Moderators have real tools to catch fake listings and fake reviews.</p>
+    </div>
+
+    <div class="cs-section reveal">
+      <div class="cs-grid-3">
+        <div class="cs-card" style="text-align:center">
+          <div class="cs-number">45</div>
+          <div class="cs-number-label">Functional requirements written and traced (R1 to R45)</div>
+        </div>
+        <div class="cs-card" style="text-align:center">
+          <div class="cs-number">5 / 15</div>
+          <div class="cs-number-label">Epics and user stories across four user types</div>
+        </div>
+        <div class="cs-card" style="text-align:center">
+          <div class="cs-number red">100%</div>
+          <div class="cs-number-label">Forward traceability: every requirement maps to one primary feature module</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section reveal">
+      <div class="cs-section-label">Users</div>
+      <h2 class="cs-h2">Four Users, Five Epics</h2>
+      <p class="cs-p">We organized the product around the four people who use it. Each epic belongs to one of them, which kept scope arguments grounded in a real person's need.</p>
+      <div class="cs-modules">
+        <div class="cs-module">
+          <div class="cs-module-num">E1</div>
+          <div>
+            <h4>Business Owner Analytics &amp; Listing Management</h4>
+            <p>Owners see page traffic and rating metrics by day, week, or month, export them, sort reviews by sentiment, and post replies labeled "Official Response."</p>
+          </div>
+        </div>
+        <div class="cs-module">
+          <div class="cs-module-num">E2</div>
+          <div>
+            <h4>Conscious Consumer Search &amp; Discovery</h4>
+            <p>Keyword and GPS search, a combined list and map view, ownership tags with filters, directions, and visual search from a photo of a product or menu item.</p>
+          </div>
+        </div>
+        <div class="cs-module">
+          <div class="cs-module-num">E3</div>
+          <div>
+            <h4>Verification, Trust &amp; Identity Security</h4>
+            <p>Secure credential upload, a verified badge that only appears after moderator approval, crowd-sourced pages that real owners can claim, and a help desk for disputes.</p>
+          </div>
+        </div>
+        <div class="cs-module">
+          <div class="cs-module-num">E4</div>
+          <div>
+            <h4>Local Guide Reviews, Content &amp; Sharing</h4>
+            <p>Star ratings that recalculate live, photo uploads tagged by category, social sharing, and a way to report a business or review as fraudulent.</p>
+          </div>
+        </div>
+        <div class="cs-module">
+          <div class="cs-module-num">E5</div>
+          <div>
+            <h4>Platform Moderation &amp; Community Safeguards</h4>
+            <p>A report queue ranked by a Bayesian risk score that flags bursty or skewed rating activity, a single inspection view per business, enforcement actions, and a full audit log.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section reveal">
+      <div class="cs-section-label">My Main Contribution</div>
+      <h2 class="cs-h2">The Requirements Traceability Matrix</h2>
+      <p class="cs-p">Once the team had 45 requirements, the risk was obvious: requirements that never get built, and features that nobody asked for. I built the Requirements Traceability Matrix to close that gap. Every requirement is tied to its epic, its user story, and the prototype feature module (F1 to F8) where it gets built.</p>
+      <p class="cs-p">I also marked secondary dependencies, the modules a requirement quietly changes. Suspending a listing (R44) lives in the moderation console, but it also has to pull that business out of search results. Tracing those links up front meant the team saw cross-module work before it turned into a bug.</p>
+      <div class="cs-table-wrap">
+        <table class="cs-table">
+          <thead>
+            <tr><th>ID</th><th>Feature Module</th><th>Primary User</th><th>Requirements Built Here</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>F1</td><td><strong>Merchant Analytics &amp; Export Portal</strong></td><td>Business Owner</td><td>R1 to R4</td></tr>
+            <tr><td>F2</td><td><strong>Listing Management &amp; Threaded Feedback</strong></td><td>Business Owner</td><td>R5 to R10</td></tr>
+            <tr><td>F3</td><td><strong>Geolocated Discovery Suite</strong></td><td>Consumer</td><td>R11 to R17</td></tr>
+            <tr><td>F4</td><td><strong>Multimodal Visual Search</strong></td><td>Consumer</td><td>R18, R19</td></tr>
+            <tr><td>F5</td><td><strong>Verification &amp; Identity Hub</strong></td><td>Business Owner</td><td>R20 to R22, R26 to R28</td></tr>
+            <tr><td>F6</td><td><strong>Merchant Support &amp; Help Desk</strong></td><td>Business Owner</td><td>R23 to R25</td></tr>
+            <tr><td>F7</td><td><strong>Community Content &amp; Social Sharing</strong></td><td>Local Guide</td><td>R29 to R35</td></tr>
+            <tr><td>F8</td><td><strong>Risk Scoring &amp; Moderation Console</strong></td><td>Moderator</td><td>R36 to R45</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cs-note">// the moderation console carries the most weight: 10 primary and 6 secondary requirements</p>
+    </div>
+
+    <div class="cs-section reveal">
+      <div class="cs-section-label">The Work</div>
+      <h2 class="cs-h2">What I Delivered</h2>
+      <div class="cs-grid-2">
+        <div class="cs-card">
+          <h4>Requirements Set</h4>
+          <p>Helped write and tighten the team's 45 "the system shall" requirements so each one is specific enough to build and test.</p>
+        </div>
+        <div class="cs-card">
+          <h4>Traceability Matrix</h4>
+          <p>Mapped every requirement to an epic, a user story, and a primary module, with secondary dependencies marked for cross-module work.</p>
+        </div>
+        <div class="cs-card">
+          <h4>Interactive Prototype</h4>
+          <p>Built the clickable prototype in Lovable: a searchable directory and map with ownership tags, owner onboarding and verification, and feedback analytics, designed for web and mobile.</p>
+        </div>
+        <div class="cs-card">
+          <h4>Problem Statement &amp; Pitch</h4>
+          <p>Wrote and present the team intro and problem statement, and contributed to the product specification document.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section reveal">
+      <div class="cs-section-label">What I Learned</div>
+      <h2 class="cs-h2">Skills Strengthened</h2>
+      <div class="cs-grid-3">
+        <div class="cs-card">
+          <h4>Requirements Engineering</h4>
+          <p>Writing requirements that are testable, and catching the ones that were really two requirements in one.</p>
+        </div>
+        <div class="cs-card">
+          <h4>Designing for Trust</h4>
+          <p>Treating verification and moderation as core features, since a directory of "minority-owned" labels is only useful if people believe them.</p>
+        </div>
+        <div class="cs-card">
+          <h4>Team Product Work</h4>
+          <p>Keeping five people aligned on scope with a shared artifact instead of long meetings.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section reveal">
+      <div class="cs-cta-bar">
+        <a href="https://rooted-dc-business-finder.lovable.app" target="_blank" rel="noopener" class="btn-primary">
+          <i class="fas fa-external-link-alt"></i>&nbsp; View Live Prototype
+        </a>
+        <a href="index.html#projects" class="btn-ghost">← Back to All Projects</a>
+        <a href="index.html#contact" class="btn-ghost">Work With Me →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-logo">M.A.A</span>
+      <span class="footer-copy">© 2026 Michael Amo-Arthur</span>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/michael-amo-arthur-888598287/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a>
+        <a href="https://github.com/michaelamoarthur29" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
+        <a href="mailto:michaelamoarthur@gmail.com"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
