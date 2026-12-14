@@ -13,6 +13,7 @@
 <body>
 
   <div class="grain"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
 
   <!-- NAV -->
   <nav id="navbar">
@@ -40,6 +41,7 @@
   <!-- HERO -->
   <section id="home" class="hero">
     <div class="hero-bg-grid"></div>
+    <div class="hero-spotlight" aria-hidden="true"></div>
     <div class="hero-inner">
       <div class="hero-tag reveal">Computer Science × <span class="red">Product Management</span></div>
       <h1 class="hero-name reveal">
@@ -47,7 +49,7 @@
         <span class="name-line italic">Amo-Arthur</span>
       </h1>
       <p class="hero-origin reveal">Cape Coast, <span class="red">Ghana</span> → Washington, D.C.</p>
-      <p class="hero-sub reveal">Building tech that centers Black voices &amp; serves community.</p>
+      <p class="hero-sub reveal">Building tech that <span class="rotator" id="rotator" data-words="centers Black voices.|serves community.|opens doors.|starts with people.">centers Black voices.</span><span class="caret" aria-hidden="true"></span></p>
       <div class="hero-actions reveal">
         <a href="#projects" class="btn-primary">View My Work</a>
         <a href="#about" class="btn-ghost">Who I Am ↓</a>
@@ -100,21 +102,21 @@
       <div class="about-grid">
         <div class="about-photo-col reveal">
           <div class="photo-frame">
-            <img src="websitephoto.JPG" alt="Michael Amo-Arthur" class="profile-img"
+            <img src="mikey.jpg" alt="Michael Amo-Arthur leaning on a red door" class="profile-img"
                  onerror="this.style.display='none'; this.parentElement.classList.add('photo-placeholder')">
             <div class="photo-caption">Howard University '27</div>
           </div>
           <div class="stat-row">
-            <div class="stat"><span class="stat-num red">3.79</span><span class="stat-label">GPA</span></div>
-            <div class="stat"><span class="stat-num red">5+</span><span class="stat-label">Companies</span></div>
-            <div class="stat"><span class="stat-num red">8</span><span class="stat-label">Projects</span></div>
+            <div class="stat"><span class="stat-num red" data-count="3.79" data-decimals="2">3.79</span><span class="stat-label">GPA</span></div>
+            <div class="stat"><span class="stat-num red" data-count="5" data-suffix="+">5+</span><span class="stat-label">Companies</span></div>
+            <div class="stat"><span class="stat-num red" data-count="7">7</span><span class="stat-label">Projects</span></div>
           </div>
         </div>
 
         <div class="about-text-col">
           <h2 class="about-heading reveal">The intersection of<br><em class="red">Tech &amp; Purpose</em></h2>
           <p class="about-body reveal">I'm a senior Computer Science major at Howard University, graduating May 2027, and I want to work in product management. I grew up in Ghana, moved to Maryland in 2017, and didn't get real access to AI and tech until I got to Howard. That gap is why I build. My work sits where culture meets engineering: tools that support community, identity, and access, so that Black and underserved communities help lead the future of technology.</p>
-          <p class="about-body reveal">This year I moved from writing about products to shipping them. I wrote PRDs and built agent prototypes at The Home Depot, led requirements for a five-person senior project, shipped a full-stack AI civic app in a hackathon, and built my own AI job-search agent.</p>
+          <p class="about-body reveal">This year I moved from writing about products to shipping them. I wrote PRDs and built agent prototypes at The Home Depot, led requirements for a five-person senior project, and shipped a full-stack AI civic app in a hackathon.</p>
 
           <div class="tabs reveal">
             <button class="tab-btn active" data-tab="skills">Skills</button>
@@ -246,10 +248,18 @@
       <h2 class="section-title reveal">Projects that <em class="red">matter</em></h2>
       <p class="section-sub reveal">Products I've scoped, specced, and shipped, newest first.</p>
 
-      <div class="projects-grid">
+      <div class="filter-bar reveal" role="group" aria-label="Filter projects">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="ai">AI</button>
+        <button class="filter-btn" data-filter="strategy">Product Strategy</button>
+        <button class="filter-btn" data-filter="build">Built &amp; Shipped</button>
+        <span class="filter-count" id="filterCount">7 projects</span>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
 
         <!-- BISON FOR BUSINESS (SENIOR PROJECT) -->
-        <div class="project-card featured reveal">
+        <div class="project-card featured reveal" data-tags="strategy build">
           <div class="project-media">
             <div class="project-media-fallback bison-fallback">
               <div class="fallback-inner">
@@ -280,7 +290,7 @@
         </div>
 
         <!-- CIVICLENS -->
-        <div class="project-card reveal">
+        <div class="project-card reveal" data-tags="ai build">
           <div class="project-media">
             <div class="project-media-fallback civic-fallback">
               <div class="fallback-inner">
@@ -310,37 +320,8 @@
           </div>
         </div>
 
-        <!-- OFFERLINE -->
-        <div class="project-card reveal">
-          <div class="project-media">
-            <div class="project-media-fallback offerline-fallback">
-              <div class="fallback-inner">
-                <span class="fallback-logo">Offerline</span>
-                <span class="fallback-sub">Personal AI Agent · Fall 2026</span>
-              </div>
-            </div>
-          </div>
-          <div class="project-info">
-            <div class="project-meta">
-              <span class="project-num">03</span>
-              <div class="pill-row">
-                <span class="pill">Agentic AI</span>
-                <span class="pill">Lovable</span>
-                <span class="pill">Human-in-the-Loop</span>
-              </div>
-            </div>
-            <h3 class="project-title">Offerline: AI Job-Search Agent</h3>
-            <p class="project-desc">A job-search agent I built for my own PM search. It pulls roles from public Greenhouse, Lever, and Ashby boards, scores each one from 0 to 100 against my résumé with its reasons shown, and drafts tailored materials for the strongest matches. It never submits anything on its own. I review every application and apply myself, because quality mattered more to me than volume.</p>
-            <div class="project-links">
-              <a href="https://role-ready-companion.lovable.app" target="_blank" rel="noopener" class="btn-primary sm">
-                <i class="fas fa-external-link-alt"></i>&nbsp; Live App
-              </a>
-            </div>
-          </div>
-        </div>
-
         <!-- HOME DEPOT PRO XTRA -->
-        <div class="project-card reveal">
+        <div class="project-card reveal" data-tags="ai strategy build">
           <div class="project-media">
             <img src="Web_images/proxtra-cover.jpg" alt="Home Depot Pro Xtra checkout recovery project" onerror="this.style.display='none'">
             <div class="project-media-fallback homedepot-fallback">
@@ -352,7 +333,7 @@
           </div>
           <div class="project-info">
             <div class="project-meta">
-              <span class="project-num">04</span>
+              <span class="project-num">03</span>
               <div class="pill-row">
                 <span class="pill">PRD Writing</span>
                 <span class="pill">Base44</span>
@@ -372,7 +353,7 @@
         </div>
 
         <!-- SCIENCE FOR GEORGIA -->
-        <div class="project-card reveal">
+        <div class="project-card reveal" data-tags="strategy">
           <div class="project-media">
             <img src="Web_images/scienceforgeorgia-cover.jpg" alt="Science for Georgia misinformation workshop project" onerror="this.style.display='none'">
             <div class="project-media-fallback sci4ga-fallback">
@@ -384,7 +365,7 @@
           </div>
           <div class="project-info">
             <div class="project-meta">
-              <span class="project-num">05</span>
+              <span class="project-num">04</span>
               <div class="pill-row">
                 <span class="pill">Behavioral Science</span>
                 <span class="pill">PRD Writing</span>
@@ -403,8 +384,8 @@
           </div>
         </div>
 
-        <!-- FORD × BVCC (FEATURED) -->
-        <div class="project-card featured reveal">
+        <!-- FORD × BVCC -->
+        <div class="project-card reveal" data-tags="ai strategy build">
           <div class="project-media">
             <div class="project-media-fallback ford-fallback">
               <div class="fallback-inner">
@@ -415,7 +396,7 @@
           </div>
           <div class="project-info">
             <div class="project-meta">
-              <span class="project-num">06</span>
+              <span class="project-num">05</span>
               <div class="pill-row">
                 <span class="pill">Python</span>
                 <span class="pill">Figma</span>
@@ -435,7 +416,7 @@
         </div>
 
         <!-- FITNESS -->
-        <div class="project-card reveal">
+        <div class="project-card reveal" data-tags="ai build">
           <div class="project-media">
             <video src="Web_images/ADIM.MP4" muted loop playsinline onerror="this.style.display='none'"></video>
             <div class="project-media-fallback fitness-fallback">
@@ -447,7 +428,7 @@
           </div>
           <div class="project-info">
             <div class="project-meta">
-              <span class="project-num">07</span>
+              <span class="project-num">06</span>
               <div class="pill-row">
                 <span class="pill">Python</span>
                 <span class="pill">BigQuery</span>
@@ -464,7 +445,7 @@
         </div>
 
         <!-- MUSEIQ -->
-        <div class="project-card reveal">
+        <div class="project-card reveal" data-tags="ai strategy">
           <div class="project-media">
             <video src="Web_images/MuseIQ.MP4" muted loop playsinline onerror="this.style.display='none'"></video>
             <div class="project-media-fallback museiq-fallback">
@@ -476,7 +457,7 @@
           </div>
           <div class="project-info">
             <div class="project-meta">
-              <span class="project-num">08</span>
+              <span class="project-num">07</span>
               <div class="pill-row">
                 <span class="pill">UX Research</span>
                 <span class="pill">Figma</span>

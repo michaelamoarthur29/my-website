@@ -212,3 +212,122 @@ const sectionObs = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.4 });
 sections.forEach(s => sectionObs.observe(s));
+/* =============================================================
+   INTERACTIVE LAYER (Dec 2026)
+   ============================================================= */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canHover = window.matchMedia('(hover: hover)').matches;
+
+/* ---- Scroll progress bar ---- */
+const progressBar = document.getElementById('scrollProgress');
+if (progressBar) {
+  const updateProgress = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+}
+
+/* ---- Hero spotlight follows the cursor ---- */
+const hero = document.querySelector('.hero');
+if (hero && canHover) {
+  hero.addEventListener('mousemove', e => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+}
+
+/* ---- "BUILDER" outline drifts as you scroll ---- */
+const deco = document.querySelector('.hero-deco');
+if (deco && !reduceMotion) {
+  window.addEventListener('scroll', () => {
+    if (window.scrollY < window.innerHeight * 1.2) deco.style.transform = `translateX(${window.scrollY * -0.25}px)`;
+  }, { passive: true });
+}
+
+/* ---- Rotating hero phrase (typewriter) ---- */
+const rotator = document.getElementById('rotator');
+if (rotator && !reduceMotion) {
+  const words = rotator.dataset.words.split('|');
+  let w = 0, i = words[0].length, deleting = true;
+  const tick = () => {
+    const word = words[w];
+    rotator.textContent = word.slice(0, i);
+    let delay = deleting ? 45 : 85;
+    if (deleting && i === 0) { deleting = false; w = (w + 1) % words.length; delay = 300; }
+    else if (!deleting && i === words[w].length) { deleting = true; delay = 2200; }
+    else { i += deleting ? -1 : 1; }
+    setTimeout(tick, delay);
+  };
+  setTimeout(tick, 2600);
+}
+
+/* ---- Count-up stats ---- */
+const counters = document.querySelectorAll('[data-count]');
+const countObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    countObs.unobserve(el);
+    const end = parseFloat(el.dataset.count);
+    const dec = parseInt(el.dataset.decimals || '0', 10);
+    const suf = el.dataset.suffix || '';
+    if (reduceMotion) { el.textContent = end.toFixed(dec) + suf; return; }
+    const start = performance.now(), dur = 1400;
+    el.classList.add('counting');
+    const step = now => {
+      const t = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = (end * eased).toFixed(dec) + suf;
+      if (t < 1) requestAnimationFrame(step); else el.classList.remove('counting');
+    };
+    requestAnimationFrame(step);
+  });
+}, { threshold: 0.6 });
+counters.forEach(c => countObs.observe(c));
+
+/* ---- Project filters ---- */
+const grid = document.getElementById('projectsGrid');
+const filterBtns = document.querySelectorAll('.filter-btn');
+const filterCount = document.getElementById('filterCount');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+    let shown = 0;
+    grid.querySelectorAll('.project-card').forEach(card => {
+      const match = f === 'all' || (card.dataset.tags || '').split(' ').includes(f);
+      card.classList.toggle('is-hidden', !match);
+      card.classList.remove('pop-in');
+      if (match) { shown++; void card.offsetWidth; card.classList.add('pop-in', 'visible'); }
+    });
+    grid.classList.toggle('filtered', f !== 'all');
+    if (filterCount) filterCount.textContent = shown + (shown === 1 ? ' project' : ' projects');
+  });
+});
+
+/* ---- Card glow follows the cursor ---- */
+if (canHover) {
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--cx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--cy', (e.clientY - r.top) + 'px');
+    });
+  });
+}
+
+/* ---- Magnetic buttons ---- */
+if (canHover && !reduceMotion) {
+  document.querySelectorAll('.btn-primary, .btn-ghost, .nav-cta').forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+      const r = btn.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width / 2) * 0.18;
+      const y = (e.clientY - r.top - r.height / 2) * 0.25;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+  });
+}
